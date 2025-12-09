@@ -1,38 +1,1035 @@
-.App {
-  text-align: center;
-}
+/* ===== LAYOUT GENERAL ===== */
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+  color: #f9fafb;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  font-size: 15px;
+}
+
+/* ===== CABECERA / NAVBAR ===== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  border-bottom: 1px solid #1f2937;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+}
+
+.app-header h1 {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* Menú superior */
+
+.top-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-left: auto;
+}
+
+/* Enlaces del menú usando NavLink (.nav-link) */
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #93c5fd;
+  background: transparent;
+  transition: background 0.2s ease-out, color 0.2s ease-out,
+    transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.nav-link:hover {
+  background: rgba(37, 99, 235, 0.16);
+  color: #bfdbfe;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.7);
+}
+
+.nav-link-active {
+  background: #2563eb;
+  color: #e5f0ff;
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.7);
+}
+
+/* Botón Cerrar sesión */
+
+.logout-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 7px 16px rgba(185, 28, 28, 0.7);
+  transition: background 0.15s ease-out, transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(185, 28, 28, 0.8);
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+
+.app-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.8rem 1.2rem 2.2rem;
+}
+
+/* ===== CONTENEDOR PÁGINAS (GENÉRICO) ===== */
+
+.page-container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Bloque “barra” superior luminosa (ej. botón volver en tareas) */
+.page-header-bar {
+  width: 100%;
+  height: 46px;
+  margin: 0 auto 1.6rem auto;
+  max-width: 1150px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 0 0, #60a5fa 0, #1d4ed8 40%, #020617 100%);
+  box-shadow: 0 18px 54px rgba(37, 99, 235, 0.65);
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+/* Títulos de página */
+
+.page-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.page-title svg {
+  font-size: 1.4rem;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: rgba(226, 232, 240, 0.78);
+  max-width: 640px;
+}
+
+/* Animación entrada páginas base (dashboard, auth) */
+.dashboard,
+.auth-container {
+  width: 100%;
+  max-width: 1150px;
+  background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+  padding: 2.2rem;
+  border-radius: 1rem;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.dashboard h1 {
+  font-size: 1.7rem;
+}
+
+.dashboard p {
+  font-size: 1rem;
+}
+
+/* ===== CONTENEDOR LOGIN ===== */
+
+.auth-container {
+  max-width: 440px;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+
+.auth-header-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 0, #60a5fa, #1d4ed8);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.75);
+}
+
+.auth-header-title {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.auth-header-subtitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* ===== FORMULARIOS ===== */
+
+.auth-form label {
+  display: block;
+  margin-bottom: 1.05rem;
+  font-size: 0.95rem;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 0.7rem;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out,
+    background 0.2s ease-out, transform 0.05s ease-out;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.7);
+  background: #020617;
+  transform: translateY(-1px);
+}
+
+/* ===== BOTONES ===== */
+
+button {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.8rem;
+  border-radius: 0.8rem;
+  border: none;
+  background: #3b82f6;
   color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 9px 20px rgba(37, 99, 235, 0.55);
+  transition: background 0.18s ease-out, transform 0.12s ease-out,
+    box-shadow 0.18s ease-out, filter 0.15s ease-out;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 13px 28px rgba(37, 99, 235, 0.7);
+  filter: brightness(1.03);
 }
 
-@keyframes App-logo-spin {
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.btn-inline {
+  width: auto;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: #1d4ed8;
+}
+
+button.btn-inline:hover {
+  background: #2563eb;
+}
+
+button.btn-danger {
+  background: #b91c1c;
+}
+
+button.btn-danger:hover {
+  background: #dc2626;
+}
+
+/* ===== CARDS (sin hover) ===== */
+
+.card {
+  margin: 1rem 0;
+  padding: 1.25rem 1.3rem;
+  background: radial-gradient(circle at top left, #020617 0, #020617 50%, #000 100%);
+  border-radius: 0.9rem;
+  border: 1px solid #1f2937;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+  transition: none;
+}
+
+/* Estructura card */
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.card-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 0, #60a5fa, #1d4ed8);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.card-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.card-body {
+  margin-top: 0.3rem;
+}
+
+.card-body p {
+  font-size: 0.98rem;
+}
+
+.card-footer {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed #1f2937;
+}
+
+/* ===== TABLAS ===== */
+
+.table-wrapper {
+  width: 100%;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+
+.logs-table th,
+.logs-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid #1f2937;
+}
+
+.logs-table th {
+  background: #020617;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Se elimina hover de filas */
+.logs-table tr:hover {
+  background: #020617;
+}
+
+/* ===== BADGES ===== */
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Paleta antigua (logs, etc.) */
+.badge-ok {
+  background: #064e3b;
+  color: #bbf7d0;
+}
+
+.badge-danger {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.badge-info {
+  background: #1d4ed8;
+  color: #dbeafe;
+}
+
+.badge-neutral {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+/* Nuevas variantes para tareas (estado/prioridad) */
+.badge-success {
+  background: #065f46;
+  color: #a7f3d0;
+}
+
+.badge-warning {
+  background: #92400e;
+  color: #fed7aa;
+}
+
+.badge-secondary {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+/* ===== ALERTAS ===== */
+
+.error {
+  color: #f97373;
+  margin-bottom: 0.75rem;
+}
+
+.alert {
+  margin: 1rem 0 1.6rem 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.alert-danger {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+.alert-ok {
+  background: #064e3b;
+  color: #d1fae5;
+}
+
+/* ===== GRID ===== */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+}
+
+.summary-item small {
+  font-size: 0.87rem;
+  opacity: 0.72;
+}
+
+.summary-item strong {
+  font-size: 1.05rem;
+}
+
+/* ===== LISTA IPs ===== */
+
+.trusted-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1rem;
+}
+
+.trusted-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* ===== FILTROS AUDITORÍA ===== */
+
+.audit-filters {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.audit-filters input {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #f9fafb;
+}
+
+/* ===== ESTADOS ===== */
+
+.loading {
+  padding: 2.2rem;
+  text-align: center;
+  opacity: 0.85;
+}
+
+/* ===== BOTONES COMPONENT ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.8rem;
+  font-weight: 600;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 11px 26px rgba(15, 23, 42, 0.95);
+  background: #3b82f6;
+  color: #f9fafb;
+  transition: background 0.18s ease-out, transform 0.12s ease-out;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #111827;
+  border: 1px solid #374151;
+}
+
+.btn-secondary:hover {
+  background: #020617;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #374151;
+}
+
+.btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+/* ===== MODAL ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  max-width: 480px;
+  background: #020617;
+  border-radius: 0.95rem;
+  border: 1px solid #1f2937;
+  padding: 1.6rem;
+  box-shadow: 0 24px 66px rgba(0, 0, 0, 0.95);
+  animation: fadeInUp 0.22s ease-out;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+}
+
+.modal-body {
+  font-size: 0.98rem;
+}
+
+.modal-footer {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+/* ===== TOAST ===== */
+
+.toast {
+  position: fixed;
+  right: 1.7rem;
+  bottom: 1.7rem;
+  min-width: 260px;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  font-size: 0.96rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.9);
+  animation: fadeInUp 0.2s ease-out;
+}
+
+.toast-success {
+  background: #064e3b;
+  color: #d1fae5;
+}
+
+.toast-error {
+  background: #7f1d1d;
+  color: #fee2e2;
+}
+
+.toast-info {
+  background: #1e40af;
+  color: #dbeafe;
+}
+
+/* ===== ANIMACIONES ===== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ==========================
+   TAREAS – FILTROS Y TABLA
+   ========================== */
+
+.tasks-filters-card {
+  padding: 1.5rem;
+}
+
+.tasks-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: flex-end;
+}
+
+.tasks-filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-filter-item--wide {
+  grid-column: span 2;
+}
+
+.tasks-filter-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Contenedor del input/select con icono */
+.tasks-filter-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Icono dentro del control */
+.tasks-filter-icon {
+  position: absolute;
+  left: 0.75rem;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Estilo base para select/input */
+.tasks-filter-select,
+.tasks-filter-input {
+  width: 100%;
+  padding: 0.55rem 0.9rem 0.55rem 2.2rem; /* espacio para el icono */
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at top left, #19223b 0, #050816 55%);
+  color: #f5f7ff;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(0, 221, 255, 0);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+/* Quitar aspecto nativo de los selects */
+.tasks-filter-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(
+      45deg,
+      transparent 50%,
+      rgba(255, 255, 255, 0.7) 50%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 50%
+    );
+  background-position:
+    calc(100% - 1.2rem) calc(50% - 3px),
+    calc(100% - 0.9rem) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Hover / focus */
+.tasks-filter-select:hover,
+.tasks-filter-input:hover {
+  border-color: rgba(0, 221, 255, 0.55);
+  background: radial-gradient(circle at top left, #1c2644 0, #060b1b 55%);
+}
+
+.tasks-filter-select:focus,
+.tasks-filter-input:focus {
+  box-shadow: 0 0 0 1px rgba(0, 221, 255, 0.9);
+  border-color: rgba(0, 221, 255, 0.9);
+}
+
+/* Placeholder */
+.tasks-filter-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Bloque con botones de acciones de filtro */
+.tasks-filter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Tabla de tareas */
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tasks-table thead tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tasks-table th,
+.tasks-table td {
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tasks-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tasks-table-title {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tasks-table-row {
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.tasks-table-row:nth-child(even) {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02),
+    transparent
+  );
+}
+
+.tasks-table-row:hover {
+  background: rgba(0, 221, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Estados vacíos / error / loading */
+.table-loading,
+.table-error,
+.table-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.loading-icon,
+.error-icon,
+.empty-icon {
+  font-size: 1.1rem;
+}
+
+/* Responsive filtros/tabla */
+@media (max-width: 960px) {
+  .tasks-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tasks-filter-item--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .tasks-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .tasks-filter-item--wide {
+    grid-column: span 1;
+  }
+
+  .tasks-filter-actions {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================
+   TAREAS – FORMULARIO NUEVA
+   ========================== */
+
+.task-form {
+  margin-top: 1.4rem;
+}
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.4rem;
+}
+
+.task-form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-form-field--full {
+  grid-column: span 2;
+}
+
+.task-form-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.task-form-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.task-form-icon {
+  position: absolute;
+  left: 0.75rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Inputs base */
+.task-form-input,
+.task-form-select,
+.task-form-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.9rem 0.6rem 2.2rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  background: radial-gradient(circle at top left, #020617 0, #020617 50%, #000 100%);
+  color: #f9fafb;
+  font-size: 0.92rem;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    transform 0.06s ease;
+}
+
+.task-form-input--date {
+  padding-left: 2.2rem;
+}
+
+.task-form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Selects */
+.task-form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(
+      45deg,
+      transparent 50%,
+      rgba(255, 255, 255, 0.7) 50%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 50%
+    );
+  background-position:
+    calc(100% - 1.2rem) calc(50% - 3px),
+    calc(100% - 0.9rem) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.task-form-select--noicon {
+  padding-left: 0.9rem;
+}
+
+/* Focus / hover */
+.task-form-input:hover,
+.task-form-select:hover,
+.task-form-textarea:hover {
+  border-color: rgba(59, 130, 246, 0.8);
+  background: radial-gradient(circle at top left, #020617 0, #020617 60%, #020617 100%);
+}
+
+.task-form-input:focus,
+.task-form-select:focus,
+.task-form-textarea:focus {
+  border-color: rgba(59, 130, 246, 0.95);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.85);
+  transform: translateY(-1px);
+}
+
+/* Footer del formulario */
+.task-form-footer {
+  margin-top: 1.6rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+/* Responsive formulario */
+@media (max-width: 900px) {
+  .task-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form-field--full {
+    grid-column: span 1;
+  }
+
+  .task-form-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+/* =========================================
+   SELECTS – ESTILO DEL DESPLEGABLE (DARK)
+   ========================================= */
+
+/* Forzar paleta oscura en el menú nativo del select */
+.tasks-filter-select,
+.task-form-select {
+  color-scheme: dark;
+}
+
+/* Fondo y color de las opciones del desplegable */
+.tasks-filter-select option,
+.task-form-select option {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Opción seleccionada dentro del desplegable */
+.tasks-filter-select option:checked,
+.task-form-select option:checked {
+  background-color: #2563eb;
+  color: #f9fafb;
+}
+
+/* Opciones deshabilitadas (si las hubiera) */
+.tasks-filter-select option:disabled,
+.task-form-select option:disabled {
+  color: rgba(148, 163, 184, 0.45);
 }
